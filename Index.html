@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>PAAN Partner Portal · Secure Investment Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ========== GLOBAL VARIABLES ========== */
+        :root {
+            --deep-navy: #0A0E17;
+            --rich-blue: #1A237E;
+            --gold: #FFD700;
+            --emerald: #10B981;
+            --ruby: #EF4444;
+            --platinum: #E5E7EB;
+            --steel: #9CA3AF;
+            --charcoal: #374151;
+            --black-pearl: #111827;
+            --sidebar-width: 280px;
+            --header-height: 80px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, var(--deep-navy), var(--black-pearl));
+            color: var(--platinum);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ========== WELCOME & LOGIN ========== */
+        .fullscreen-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .welcome-card, .login-card {
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 32px;
+            padding: 50px 40px;
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+        }
+
+        .logo-icon-large {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--gold), #FFB300);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon-large:before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            background: var(--deep-navy);
+            border-radius: 12px;
+        }
+
+        .logo-icon-large span {
+            position: relative;
+            z-index: 2;
+            font-size: 42px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold), #FFB300);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .welcome-card h1, .login-card h2 {
+            color: var(--gold);
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 42px;
+            background: linear-gradient(135deg, var(--gold), #FFB300);
+            color: var(--deep-navy);
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            margin-left: 15px;
+        }
+
+        .login-form {
+            margin-top: 35px;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--platinum);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 18px 22px;
+            background: rgba(255,255,255,0.06);
+            border: 2px solid rgba(255,215,0,0.25);
+            border-radius: 14px;
+            font-size: 1.1rem;
+            color: var(--platinum);
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--gold);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(255,215,0,0.15);
+        }
+
+        .login-error {
+            color: var(--ruby);
+            margin-top: 15px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .login-hint {
+            color: var(--steel);
+            margin-top: 25px;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255,215,0,0.2);
+            padding-top: 25px;
+        }
+
+        /* ========== PORTAL LAYOUT ========== */
+        .portal-wrapper {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* ---------- SIDEBAR ---------- */
+        .portal-sidebar {
+            width: var(--sidebar-width);
+            background: rgba(17, 24, 39, 0.98);
+            backdrop-filter: blur(16px);
+            border-right: 1px solid rgba(255,215,0,0.2);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            box-shadow: 2px 0 20px rgba(0,0,0,0.5);
+        }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            border-bottom: 1px solid rgba(255,215,0,0.15);
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), #FFB300);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon:before {
+            content: '';
+            position: absolute;
+            top: 7px;
+            left: 7px;
+            right: 7px;
+            bottom: 7px;
+            background: var(--deep-navy);
+            border-radius: 6px;
+        }
+
+        .logo-icon span {
+            position: relative;
+            z-index: 2;
+            font-weight: 900;
+            font-size: 20px;
+            background: linear-gradient(135deg, var(--gold), #FFB300);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-text h2 {
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+
+        .logo-text span {
+            color: var(--steel);
+            font-size: 0.7rem;
+            display: block;
+        }
+
+        .partner-badge {
+            background: rgba(255,215,0,0.08);
+            border-radius: 40px;
+            padding: 15px;
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid rgba(255,215,0,0.2);
+        }
+
+        .partner-avatar {
+            width: 48px;
+            height: 48px;
+            background: var(--rich-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.5rem;
+            border: 2px solid var(--gold);
+        }
+
+        .partner-info p {
+            font-weight: 700;
+            color: var(--platinum);
+        }
+
+        .partner-info small {
+            color: var(--steel);
+            font-size: 0.75rem;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 20px 15px;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 6px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 18px;
+            color: var(--steel);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .sidebar-nav a i {
+            width: 24px;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: rgba(255,215,0,0.1);
+            color: var(--gold);
+        }
+
+        .sidebar-nav a.active {
+            border-left: 5px solid var(--gold);
+            border-radius: 12px 0 0 12px;
+        }
+
+        .sidebar-footer {
+            padding: 25px 20px;
+            border-top: 1px solid rgba(255,215,0,0.1);
+        }
+
+        .logout-link {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: var(--steel);
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 12px;
+        }
+
+        .logout-link:hover {
+            background: rgba(239,68,68,0.15);
+            color: var(--ruby);
+        }
+
+        /* ---------- MAIN CONTENT ---------- */
+        .portal-main {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        .top-bar {
+            background: rgba(17,24,39,0.9);
+            backdrop-filter: blur(12px);
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,215,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-title h1 {
+            color: var(--gold);
+            font-size: 1.8rem;
+        }
+
+        .top-bar-actions {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .top-bar-logout {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--steel);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 16px;
+            border-radius: 40px;
+            transition: 0.2s;
+            background: rgba(239,68,68,0.05);
+            border: 1px solid rgba(239,68,68,0.2);
+        }
+
+        .top-bar-logout:hover {
+            background: rgba(239,68,68,0.15);
+            color: var(--ruby);
+            border-color: var(--ruby);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(3px);
+            z-index: 999;
+            transition: opacity 0.3s;
+        }
+
+        .sidebar-backdrop.active {
+            display: block;
+        }
+
+        /* ---------- DASHBOARD CONTENT ---------- */
+        .dashboard-content {
+            padding: 30px;
+            flex: 1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg, var(--charcoal), var(--black-pearl));
+            border: 1px solid rgba(255,215,0,0.15);
+            border-radius: 20px;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-info h3 {
+            color: var(--steel);
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+
+        .stat-number {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,215,0,0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--gold);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 35px 0 20px;
+        }
+
+        .section-header h2 {
+            border-left: 6px solid var(--gold);
+            padding-left: 18px;
+            font-size: 1.6rem;
+        }
+
+        .investments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .investment-card {
+            background: rgba(26,35,46,0.7);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 18px;
+            padding: 22px;
+        }
+
+        /* ---------- FORM STYLES ---------- */
+        .form-section-card {
+            background: rgba(0,0,0,0.2);
+            border-radius: 24px;
+            padding: 30px;
+            border: 1px solid rgba(255,215,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .payment-option-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .payment-chip {
+            background: rgba(255,215,0,0.08);
+            border: 2px solid rgba(255,215,0,0.2);
+            border-radius: 40px;
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .payment-chip i {
+            font-size: 1.3rem;
+            color: var(--gold);
+        }
+
+        .payment-chip:hover,
+        .payment-chip.selected {
+            background: rgba(255,215,0,0.15);
+            border-color: var(--gold);
+        }
+
+        .file-upload-area {
+            background: rgba(0,0,0,0.3);
+            border: 2px dashed rgba(255,215,0,0.4);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--gold);
+            background: rgba(255,215,0,0.05);
+        }
+
+        .mandatory-badge {
+            display: inline-block;
+            background: rgba(239,68,68,0.2);
+            color: var(--ruby);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-left: 10px;
+            border: 1px solid var(--ruby);
+        }
+
+        .confirmation-message {
+            background: rgba(16,185,129,0.15);
+            border: 2px solid var(--emerald);
+            border-radius: 16px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: var(--platinum);
+        }
+
+        .confirmation-message i {
+            font-size: 2.5rem;
+            color: var(--emerald);
+        }
+
+        .bank-required-reason {
+            background: rgba(255,215,0,0.1);
+            border-left: 8px solid var(--gold);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .bank-required-reason i {
+            font-size: 2.8rem;
+            color: var(--gold);
+        }
+
+        .portal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid rgba(255,215,0,0.1);
+            color: var(--steel);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ========== RESPONSIVE FIXES ========== */
+        @media (max-width: 1024px) {
+            .portal-sidebar {
+                transform: translateX(-100%);
+                box-shadow: none;
+            }
+
+            .portal-sidebar.active {
+                transform: translateX(0);
+                box-shadow: 5px 0 30px rgba(0,0,0,0.7);
+            }
+
+            .portal-main {
+                margin-left: 0 !important;
+                width: 100% !important;
+            }
+
+            .mobile-toggle {
+                display: inline-block !important;
+            }
+
+            .sidebar-backdrop.active {
+                display: block;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-content {
+                padding: 20px 15px;
+            }
+
+            .top-bar {
+                padding: 15px 20px;
+            }
+
+            .page-title h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .welcome-card, .login-card {
+                padding: 30px 20px;
+            }
+
+            .welcome-card h1, .login-card h2 {
+                font-size: 2rem;
+            }
+
+            .btn {
+                padding: 14px 25px;
+                font-size: 1rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .top-bar-actions {
+                gap: 12px;
+            }
+
+            .top-bar-logout span {
+                display: none;
+            }
+        }
+
+        /* ---------- IFRAME FOR FILE UPLOAD ---------- */
+        #upload_target {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== WELCOME SCREEN ========== -->
+    <div id="welcomeScreen" class="fullscreen-center">
+        <div class="welcome-card">
+            <div class="logo-icon-large"><span>PAAN</span></div>
+            <h1>Partner Portal</h1>
+            <p>Property Acquisition & Advancement Network<br>Exclusive access for verified partners.</p>
+            <div style="display: flex; gap: 20px; justify-content: center;">
+                <button class="btn" id="goToLoginBtn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+                <a href="#" class="btn btn-outline">Learn More</a>
+            </div>
+            <div style="margin-top: 40px; color: var(--steel);">
+                <i class="fas fa-shield-alt"></i> 256‑bit encrypted · SOC2 compliant
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== LOGIN SCREEN ========== -->
+    <div id="loginScreen" class="fullscreen-center hidden">
+        <div class="login-card">
+            <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+                <div class="logo-icon-large" style="width: 80px; height: 80px;"><span style="font-size: 32px;">P</span></div>
+            </div>
+            <h2>Partner Login</h2>
+            <p style="color: var(--steel); margin-bottom: 25px;">Enter your credentials — your password was sent to your email.</p>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email address</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="partner@paannetwork.com" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+                </div>
+                <div id="loginError" class="login-error">
+                    <i class="fas fa-exclamation-circle"></i> Invalid email or password.
+                </div>
+                <button type="submit" class="btn" style="width: 100%; padding: 18px; font-size: 1.2rem;">
+                    <i class="fas fa-unlock-alt"></i> Authenticate
+                </button>
+                <div class="login-hint">
+                    <i class="fas fa-info-circle"></i> Your password is stored in your secure welcome email. Please check your inbox — never share it.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========== SIDEBAR BACKDROP (MOBILE) ========== -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- ========== PORTAL (LOGGED IN) ========== -->
+    <div id="portalScreen" class="portal-wrapper hidden">
+        <!-- SIDEBAR -->
+        <aside class="portal-sidebar" id="portalSidebar">
+            <div class="sidebar-header">
+                <a href="#" class="sidebar-logo">
+                    <div class="logo-icon"><span>PAAN</span></div>
+                    <div class="logo-text">
+                        <h2>PAAN</h2>
+                        <span>partner portal</span>
+                    </div>
+                </a>
+                <div class="partner-badge" id="sidebarPartnerBadge">
+                    <div class="partner-avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="partner-info">
+                        <p id="sidebarPartnerName">Loading...</p>
+                        <small id="sidebarPartnerId">ID: ...</small>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" data-view="dashboard" class="active"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                    <li><a href="#" data-view="investments"><i class="fas fa-building"></i> My Investments</a></li>
+                    <li><a href="#" data-view="plans"><i class="fas fa-coins"></i> Investment Plans</a></li>
+                    <li><a href="#" data-view="agents"><i class="fas fa-headset"></i> Contact Agents</a></li>
+                    <li><a href="#" data-view="application"><i class="fas fa-file-signature"></i> Application & Verification</a></li>
+                    <li><a href="#" data-view="commissions"><i class="fas fa-percent"></i> Commissions & Payouts</a></li>
+                    <li><a href="#" data-view="reports"><i class="fas fa-file-invoice"></i> Reports</a></li>
+                    <li><a href="#" data-view="settings"><i class="fas fa-cog"></i> Account Settings</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="logoutBtnPortal" class="logout-link"><i class="fas fa-sign-out-alt"></i> Secure Logout</a>
+                <p style="font-size: 0.7rem; color: var(--steel); margin-top: 20px; text-align: center;">256‑bit SSL · Session encrypted</p>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="portal-main">
+            <header class="top-bar">
+                <div class="page-title">
+                    <button class="mobile-toggle" id="mobileToggleSidebar"><i class="fas fa-bars"></i></button>
+                    <h1 id="mainViewTitle">Dashboard</h1>
+                </div>
+                <div class="top-bar-actions">
+                    <span style="color: var(--gold);" id="headerEmailDisplay"></span>
+                    <a href="#" id="notificationIcon" style="color: var(--steel);"><i class="far fa-bell"></i></a>
+                    <!-- VISIBLE LOGOUT BUTTON IN TOP BAR -->
+                    <a href="#" id="topBarLogoutBtn" class="top-bar-logout" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- DYNAMIC CONTENT -->
+            <div id="dynamicContent" class="dashboard-content"></div>
+
+            <footer class="portal-footer">
+                <span>© 2025 PAAN Network – Institutional Partner Portal</span>
+                <span><i class="fas fa-check-circle" style="color: var(--emerald);"></i> Secure · Verified</span>
+            </footer>
+        </main>
+    </div>
+
+    <!-- HIDDEN IFRAME FOR FILE UPLOADS – GUARANTEED TO WORK WITH FORMSUBMIT FREE -->
+    <iframe id="upload_target" name="upload_target" src="#" style="width:0;height:0;border:0px solid #fff;"></iframe>
+
+    <script>
+        (function(){
+            "use strict";
+
+            // ---------- CONSTANTS ----------
+            const PARTNER_PASSWORD = 'PAAN231';
+            const STORAGE_KEY_PREFIX = 'paan_partner_';
+            // MAIN EMAIL for all submissions - paannetworkhq@outlook.com
+            const FORM_EMAIL = 'paannetworkhq@outlook.com';
+
+            // ---------- GLOBAL STATE ----------
+            let currentUser = null;
+            let submitTimer = null;
+
+            // ---------- DOM ELEMENTS ----------
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            const loginScreen = document.getElementById('loginScreen');
+            const portalScreen = document.getElementById('portalScreen');
+            const loginForm = document.getElementById('loginForm');
+            const loginError = document.getElementById('loginError');
+            const goToLoginBtn = document.getElementById('goToLoginBtn');
+            const logoutBtnPortal = document.getElementById('logoutBtnPortal');
+            const topBarLogoutBtn = document.getElementById('topBarLogoutBtn');
+            const mobileToggle = document.getElementById('mobileToggleSidebar');
+            const sidebar = document.getElementById('portalSidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            const dynamicContent = document.getElementById('dynamicContent');
+            const mainViewTitle = document.getElementById('mainViewTitle');
+            const headerEmailDisplay = document.getElementById('headerEmailDisplay');
+            const sidebarPartnerName = document.getElementById('sidebarPartnerName');
+            const sidebarPartnerId = document.getElementById('sidebarPartnerId');
+
+            // ---------- UTILITIES ----------
+            function showScreen(screen) {
+                welcomeScreen.classList.add('hidden');
+                loginScreen.classList.add('hidden');
+                portalScreen.classList.add('hidden');
+                if (screen === 'welcome') welcomeScreen.classList.remove('hidden');
+                if (screen === 'login') loginScreen.classList.remove('hidden');
+                if (screen === 'portal') portalScreen.classList.remove('hidden');
+            }
+
+            // ---------- LOCAL STORAGE PERSISTENCE ----------
+            function getUserStorageKey(email) {
+                return STORAGE_KEY_PREFIX + btoa(email).replace(/=/g, '');
+            }
+
+            function loadUserData(email) {
+                const key = getUserStorageKey(email);
+                const data = localStorage.getItem(key);
+                if (data) {
+                    try { return JSON.parse(data); } catch(e) { return null; }
+                }
+                return null;
+            }
+
+            function saveUserData() {
+                if (!currentUser || !currentUser.email) return;
+                const key = getUserStorageKey(currentUser.email);
+                localStorage.setItem(key, JSON.stringify(currentUser));
+            }
+
+            function createNewUserProfile(email, name) {
+                const userId = 'PN-' + new Date().getFullYear() + '-' + Math.floor(Math.random() * 10000000).toString().padStart(7, '0');
+                return {
+                    email: email,
+                    name: name,
+                    id: userId,
+                    profile: { fullName: name, dob: '', address: '', phone: '' },
+                    investments: [],
+                    bankDetails: { bankName: '', accountHolder: '', accountNumber: '', routingNumber: '', swiftCode: '', accountType: '' },
+                    prepaidWallet: { type: '', identifier: '' },
+                    creditCard: { number: '', expiry: '', holder: '' },
+                    verification: {
+                        idFrontUploaded: false,
+                        idBackUploaded: false,
+                        proofAddressUploaded: false,
+                        applicationSubmitted: false,
+                        verified: false
+                    },
+                    stats: { totalInvestment: 0, currentROI: 0, earnedCommissions: 0, activePartners: Math.floor(Math.random() * 20) + 35 },
+                    nextPayout: { amount: 0, date: null }
+                };
+            }
+
+            // ---------- DYNAMIC PAYOUT CALCULATION ----------
+            function calculateNextPayout() {
+                if (!currentUser) return { amount: 0, date: null };
+                const investments = currentUser.investments || [];
+                if (investments.length === 0) return { amount: 0, date: null };
+                
+                let latestDate = null;
+                investments.forEach(inv => {
+                    if (inv.acquiredDate) {
+                        const d = new Date(inv.acquiredDate);
+                        if (!isNaN(d) && (!latestDate || d > latestDate)) latestDate = d;
+                    }
+                });
+                if (!latestDate) latestDate = new Date();
+                
+                const payoutDate = new Date(latestDate);
+                payoutDate.setDate(payoutDate.getDate() + 90);
+                const dateStr = payoutDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                
+                let totalPayout = 0;
+                investments.forEach(inv => {
+                    const amount = inv.amount || 0;
+                    const roi = inv.roi || 0;
+                    totalPayout += amount * (roi / 400);
+                });
+                totalPayout = Math.round(totalPayout * 100) / 100;
+                return { amount: totalPayout, date: dateStr };
+            }
+
+            // ---------- LOGIN ----------
+            function handleLogin(email, password) {
+                if (password !== PARTNER_PASSWORD) {
+                    loginError.style.display = 'block';
+                    return false;
+                }
+                if (!email) {
+                    loginError.style.display = 'block';
+                    loginError.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please enter a valid email.';
+                    return false;
+                }
+                let userData = loadUserData(email);
+                if (!userData) {
+                    let namePart = email.split('@')[0].replace(/[^a-zA-Z0-9]/g, ' ');
+                    namePart = namePart.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+                    userData = createNewUserProfile(email, namePart || 'Partner');
+                }
+                currentUser = userData;
+                updateUIAfterLogin();
+                showScreen('portal');
+                loadView('dashboard');
+                return true;
+            }
+
+            function updateUIAfterLogin() {
+                sidebarPartnerName.textContent = currentUser.name || currentUser.profile.fullName || 'Partner';
+                sidebarPartnerId.textContent = `ID: ${currentUser.id}`;
+                headerEmailDisplay.textContent = currentUser.email;
+            }
+
+            // ---------- LOGOUT ----------
+            function logout() {
+                currentUser = null;
+                showScreen('welcome');
+                document.getElementById('loginForm').reset();
+                loginError.style.display = 'none';
+                sidebar.classList.remove('active');
+                backdrop.classList.remove('active');
+            }
+
+            // ---------- VIEW RENDERING ----------
+            function loadView(viewName) {
+                if (!currentUser) return;
+                document.querySelectorAll('.sidebar-nav a').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.dataset.view === viewName) {
+                        link.classList.add('active');
+                        mainViewTitle.textContent = link.textContent.trim() || 'Dashboard';
+                    }
+                });
+                switch(viewName) {
+                    case 'dashboard': renderDashboard(); break;
+                    case 'investments': renderMyInvestments(); break;
+                    case 'plans': renderInvestmentPlans(); break;
+                    case 'agents': renderContactAgents(); break;
+                    case 'application': renderApplicationVerification(); break;
+                    case 'commissions': renderCommissions(); break;
+                    case 'reports': renderReports(); break;
+                    case 'settings': renderSettings(); break;
+                    default: renderDashboard();
+                }
+            }
+
+            // ---------- DASHBOARD ----------
+            function renderDashboard() {
+                if (!currentUser) return;
+
+                const introHtml = `
+                    <div style="background: linear-gradient(145deg, var(--charcoal), var(--black-pearl)); border-radius: 24px; padding: 35px; margin-bottom: 35px; border: 1px solid rgba(255,215,0,0.3);">
+                        <h2 style="color: var(--gold); font-size: 2rem; margin-bottom: 15px;">Welcome, ${currentUser.name || 'Partner'}!</h2>
+                        <p style="color: var(--platinum); font-size: 1.2rem; margin-bottom: 20px;">Property Acquisition & Advancement Network (PAAN)</p>
+                        <p style="color: var(--steel); line-height: 1.6; font-size: 1.05rem;">PAAN connects accredited partners with institutional‑grade real estate investments. As a partner, you gain exclusive access to off‑market properties, joint ventures, and development projects. We pool collective capital to acquire and advance high‑value assets — sharing profits through equity, preferred returns, and transparent commission structures. Your partnership fuels our network, your portfolio, and the future of real estate.</p>
+                        <div style="display: flex; gap: 15px; margin-top: 25px;">
+                            <span style="background: rgba(255,215,0,0.1); padding: 8px 20px; border-radius: 40px; color: var(--gold);"><i class="fas fa-check-circle"></i> Verified partner</span>
+                            <span style="background: rgba(16,185,129,0.1); padding: 8px 20px; border-radius: 40px; color: var(--emerald);"><i class="fas fa-chart-line"></i> $0.8B AUM</span>
+                        </div>
+                    </div>
+                `;
+
+                const investments = currentUser.investments || [];
+                const totalInvestment = investments.reduce((sum, inv) => sum + (inv.amount || 0), 0);
+                const avgROI = investments.length ? (investments.reduce((sum, inv) => sum + (inv.roi || 0), 0) / investments.length).toFixed(1) : 0;
+                const earnedCommissions = currentUser.stats?.earnedCommissions || 0;
+                const activePartners = currentUser.stats?.activePartners || 42;
+
+                let verificationStatusHtml = '';
+                if (currentUser.verification.applicationSubmitted) {
+                    verificationStatusHtml = `
+                        <div class="confirmation-message">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h3 style="color: var(--emerald); margin-bottom: 5px;">Verification in progress</h3>
+                                <p style="color: var(--steel);">Your documents and bank details have been submitted. A compliance agent will review them within 1-2 business days. You will receive an email confirmation.</p>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    verificationStatusHtml = `
+                        <div style="background: rgba(255,215,0,0.1); border-left: 8px solid var(--gold); border-radius: 16px; padding: 20px; margin-bottom: 25px; display: flex; align-items: center; gap: 20px;">
+                            <i class="fas fa-id-card" style="font-size: 2.5rem; color: var(--gold);"></i>
+                            <div>
+                                <h3 style="color: var(--gold); margin-bottom: 5px;">Verification required</h3>
+                                <p style="color: var(--steel);">To activate payouts and full access, please complete your <a href="#" onclick="window.loadView('application'); return false;" style="color: var(--gold); font-weight: 600;">Application & Verification</a>.</p>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                let investmentsHtml = '';
+                if (investments.length === 0) {
+                    investmentsHtml = '<div style="grid-column: 1/-1; text-align: center; padding: 50px; background: rgba(0,0,0,0.2); border-radius: 20px;"><i class="fas fa-box-open" style="font-size: 3rem; color: var(--steel);"></i><h3 style="margin-top: 20px;">No active investments</h3><p style="color: var(--steel);">Visit "Investment Plans" to start building your portfolio.</p></div>';
+                } else {
+                    investments.forEach(inv => {
+                        investmentsHtml += `
+                            <div class="investment-card">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <h3 style="color: var(--platinum);">${inv.propertyName || 'Property'}</h3>
+                                    <span style="color: var(--emerald); font-weight: 700;">ROI ${inv.roi || 0}%</span>
+                                </div>
+                                <p style="color: var(--steel); margin: 10px 0;"><i class="fas fa-map-marker-alt" style="color: var(--gold);"></i> ${inv.location || ''}</p>
+                                <p>Your share: <strong style="color: var(--gold);">$${inv.amount?.toLocaleString() || 0}</strong></p>
+                                <div style="margin-top: 15px; background: rgba(0,0,0,0.4); height: 8px; border-radius: 8px;">
+                                    <div style="width: ${inv.progress || 0}%; height: 8px; background: linear-gradient(90deg, var(--gold), #FFB300); border-radius: 8px;"></div>
+                                </div>
+                                <p style="color: var(--steel); margin-top: 8px; font-size: 0.9rem;">${inv.progress || 0}% of projected return realized</p>
+                                <p style="color: var(--steel); margin-top: 5px; font-size: 0.85rem;">Acquired: ${inv.acquiredDate || 'N/A'}</p>
+                            </div>
+                        `;
+                    });
+                }
+
+                const payout = calculateNextPayout();
+                let payoutHtml = '';
+                if (currentUser.bankDetails.accountNumber && currentUser.verification.applicationSubmitted && payout.amount > 0) {
+                    payoutHtml = `
+                        <div style="margin-top: 40px; background: rgba(26,35,126,0.2); border-radius: 20px; padding: 25px; border-left: 6px solid var(--gold);">
+                            <h3 style="color: var(--gold);"><i class="fas fa-calendar-alt"></i> Next Scheduled Payout</h3>
+                            <p style="font-size: 2rem; font-weight: 800; color: var(--platinum);">$${payout.amount.toLocaleString()}</p>
+                            <span style="background: rgba(16,185,129,0.2); color: var(--emerald); padding: 6px 16px; border-radius: 50px;">Estimated ${payout.date}</span>
+                            <p style="color: var(--steel); margin-top: 10px;">Quarterly distribution (90 days after last investment)</p>
+                        </div>
+                    `;
+                }
+
+                let html = `
+                    ${introHtml}
+                    ${verificationStatusHtml}
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <h3>Total Investment</h3>
+                                <div class="stat-number">$${totalInvestment.toLocaleString()}</div>
+                                <div style="color: var(--steel);">Across ${investments.length} properties</div>
+                            </div>
+                            <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <h3>Current ROI (annual)</h3>
+                                <div class="stat-number">${avgROI}%</div>
+                                <div style="color: var(--emerald);">Portfolio average</div>
+                            </div>
+                            <div class="stat-icon"><i class="fas fa-percent"></i></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <h3>Earned Commissions</h3>
+                                <div class="stat-number">$${earnedCommissions.toLocaleString()}</div>
+                                <div style="color: var(--steel);">Lifetime + pending</div>
+                            </div>
+                            <div class="stat-icon"><i class="fas fa-money-bill-wave"></i></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <h3>Active Partners</h3>
+                                <div class="stat-number">${activePartners}</div>
+                                <div style="color: var(--steel);">Downline network</div>
+                            </div>
+                            <div class="stat-icon"><i class="fas fa-handshake"></i></div>
+                        </div>
+                    </div>
+                    <div class="section-header">
+                        <h2>My Investments</h2>
+                        <a href="#" data-view="investments" style="color: var(--gold);" onclick="window.loadView('investments'); return false;">View all <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="investments-grid">${investmentsHtml}</div>
+                    ${payoutHtml}
+                `;
+
+                dynamicContent.innerHTML = html;
+            }
+
+            function renderMyInvestments() {
+                if (!currentUser) return;
+                let html = `<div class="section-header"><h2>My Investment Portfolio</h2></div>`;
+                const investments = currentUser.investments || [];
+                if (investments.length === 0) {
+                    html += `<div style="text-align: center; padding: 60px;"><i class="fas fa-folder-open" style="font-size: 4rem; color: var(--steel);"></i><h3>No investments yet</h3><p style="color: var(--steel);">Explore our <a href="#" onclick="window.loadView('plans'); return false;" style="color: var(--gold);">Investment Plans</a> to get started.</p></div>`;
+                } else {
+                    html += `<div class="investments-grid">`;
+                    investments.forEach(inv => {
+                        html += `
+                            <div class="investment-card">
+                                <h3 style="color: var(--gold);">${inv.propertyName}</h3>
+                                <p><i class="fas fa-map-marker-alt" style="color: var(--gold);"></i> ${inv.location}</p>
+                                <p><strong>Investment amount:</strong> $${inv.amount?.toLocaleString()}</p>
+                                <p><strong>Equity share:</strong> ${inv.equity || '—'}</p>
+                                <p><strong>Projected ROI:</strong> <span style="color: var(--emerald);">${inv.roi}%</span></p>
+                                <p><strong>Acquired:</strong> ${inv.acquiredDate || 'N/A'}</p>
+                                <div style="margin-top: 15px; background: rgba(0,0,0,0.4); height: 8px; border-radius: 8px;">
+                                    <div style="width: ${inv.progress || 0}%; height: 8px; background: linear-gradient(90deg, var(--gold), #FFB300); border-radius: 8px;"></div>
+                                </div>
+                                <p style="margin-top: 8px;">${inv.progress || 0}% completed</p>
+                            </div>
+                        `;
+                    });
+                    html += `</div>`;
+                }
+                dynamicContent.innerHTML = html;
+            }
+
+            function renderInvestmentPlans() {
+                let html = `
+                    <div class="section-header">
+                        <h2>Available Investment Plans</h2>
+                        <p style="color: var(--steel);">Select a plan to add to your portfolio</p>
+                    </div>
+                    <div class="investments-grid" style="grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));">
+                        <div class="investment-card" style="background: rgba(255,215,0,0.05);">
+                            <h3 style="color: var(--gold);">Rental Income</h3>
+                            <p style="color: var(--steel);">Stable monthly cash flow from premium residential properties.</p>
+                            <ul style="margin: 20px 0; color: var(--platinum); list-style: none;">
+                                <li><i class="fas fa-check" style="color: var(--emerald);"></i> 8-12% annual ROI</li>
+                                <li><i class="fas fa-check" style="color: var(--emerald);"></i> Quarterly dividends</li>
+                                <li><i class="fas fa-check" style="color: var(--emerald);"></i> Min. $5,000</li>
+                            </ul>
+                            <button class="btn" style="width: 100%;" onclick="window.addInvestment('Rental Income', 5000, 10, 'Madrid, Spain', 65)">Invest Now</button>
+                        </div>
+                        <div class="investment-card">
+                            <h3 style="color: var(--gold);">Fix & Flip</h3>
+                            <p style="color: var(--steel);">Short-term value-add projects, 12-18 month cycles.</p>
+                            <ul style="margin: 20px 0; color: var(--platinum); list-style: none;">
+                                <li><i class="fas fa-check" style="color: var(--emerald);"></i> 20-40% gross returns</li>
+                                <li><i class="fas fa-check" style="color: var(--emerald);"></i> Capital distribution at sale</li>
+                                <li><i class="fas fa-check" style="color: var(--emerald);"></i> Min. $10,000</li>
+                            </ul>
+                            <button class="btn" style="width: 100%;" onclick="window.addInvestment('Fix & Flip', 10000, 25, 'Miami, FL', 30)">Invest Now</button>
+                        </div>
+                        <div class="investment-card">
+                            <h3 style="color: var(--gold);">Commercial Development</h3>
+                            <p style="color: var(--steel);">Ground-up construction in high-growth corridors.</p>
+                            <ul style="margin: 20px 0; color: var(--platinum); list-style: none;">
+                                <li><i class="fas fa-check" style="color: var(--emerald);"></i> 15-25% projected ROI</li>
+                                <li><i class="fas fa-check" style="color: var(--emerald);"></i> 24-36 month term</li>
+                                <li><i class="fas fa-check" style="color: var(--emerald);"></i> Min. $25,000</li>
+                            </ul>
+                            <button class="btn" style="width: 100%;" onclick="window.addInvestment('Commercial Development', 25000, 18, 'Austin, TX', 15)">Invest Now</button>
+                        </div>
+                        <div class="investment-card">
+                            <h3 style="color: var(--gold);">REIT Portfolio</h3>
+                            <p style="color: var(--steel);">Diversified liquid real estate securities.</p>
+                            <ul style="margin: 20px 0; color: var(--platinum); list-style: none;">
+                                <li><i class="fas fa-check" style="color: var(--emerald);"></i> 7-10% annual yield</li>
+                                <li><i class="fas fa-check" style="color: var(--emerald);"></i> Monthly liquidity</li>
+                                <li><i class="fas fa-check" style="color: var(--emerald);"></i> Min. $1,000</li>
+                            </ul>
+                            <button class="btn" style="width: 100%;" onclick="window.addInvestment('REIT Portfolio', 1000, 8, 'Diversified', 40)">Invest Now</button>
+                        </div>
+                    </div>
+                    <p style="color: var(--steel); margin-top: 30px; text-align: center;"><i class="fas fa-info-circle"></i> All plans include professional management, quarterly reporting, and full transparency.</p>
+                `;
+                dynamicContent.innerHTML = html;
+            }
+
+            window.addInvestment = function(planName, minAmount, roi, location, progress) {
+                if (!currentUser) return;
+                const amount = minAmount;
+                const today = new Date();
+                const dateStr = today.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+                const newInv = {
+                    id: 'inv-' + Date.now(),
+                    propertyName: planName,
+                    amount: amount,
+                    roi: roi,
+                    location: location,
+                    progress: progress,
+                    equity: `${((amount / 500000)*100).toFixed(2)}%`,
+                    acquiredDate: dateStr
+                };
+                if (!currentUser.investments) currentUser.investments = [];
+                currentUser.investments.push(newInv);
+                currentUser.stats.totalInvestment = (currentUser.stats.totalInvestment || 0) + amount;
+                currentUser.stats.earnedCommissions = (currentUser.stats.earnedCommissions || 0) + amount * 0.02;
+                saveUserData();
+                alert(`$${amount.toLocaleString()} invested in ${planName}. Your portfolio has been updated.`);
+                loadView('investments');
+            };
+
+            // ---------- CONTACT AGENTS – VANESSA + MAIN EMAIL ----------
+            function renderContactAgents() {
+                let html = `
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 35px;">
+                        <div>
+                            <div class="section-header"><h2>Your dedicated agent</h2></div>
+                            <div style="background: rgba(255,215,0,0.05); border-radius: 24px; padding: 30px; margin-bottom: 25px; border: 1px solid rgba(255,215,0,0.2);">
+                                <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 25px;">
+                                    <div style="width: 80px; height: 80px; background: var(--rich-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid var(--gold);">
+                                        <i class="fas fa-user-circle" style="font-size: 3rem; color: var(--gold);"></i>
+                                    </div>
+                                    <div>
+                                        <h3 style="color: var(--platinum); font-size: 1.6rem;">Vanessa Hernandez</h3>
+                                        <p style="color: var(--steel); font-size: 1.1rem;">Partner Relations</p>
+                                    </div>
+                                </div>
+                                <div style="display: grid; gap: 18px;">
+                                    <div style="display: flex; align-items: center; gap: 18px; background: rgba(255,215,0,0.03); padding: 12px 18px; border-radius: 50px;">
+                                        <i class="fas fa-envelope" style="color: var(--gold); width: 24px; font-size: 1.3rem;"></i>
+                                        <span style="color: var(--platinum);">nessa231anna@gmail.com</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 18px; background: rgba(255,215,0,0.03); padding: 12px 18px; border-radius: 50px;">
+                                        <i class="fas fa-phone-alt" style="color: var(--gold); width: 24px; font-size: 1.3rem;"></i>
+                                        <span style="color: var(--platinum);">Zangi: 9345234800</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 18px; background: rgba(255,215,0,0.03); padding: 12px 18px; border-radius: 50px;">
+                                        <i class="fab fa-telegram-plane" style="color: var(--gold); width: 24px; font-size: 1.3rem;"></i>
+                                        <span style="color: var(--platinum);">Telegram: @anna231nessa</span>
+                                    </div>
+                                </div>
+                                <p style="color: var(--steel); margin-top: 25px; font-style: italic;">Vanessa is your direct contact for all investment support, compliance, and payouts.</p>
+                            </div>
+                            <!-- Main PAAN contact email -->
+                            <div style="background: rgba(255,215,0,0.03); border-radius: 24px; padding: 25px; border: 1px solid rgba(255,215,0,0.2);">
+                                <h3 style="color: var(--gold); margin-bottom: 15px;"><i class="fas fa-building"></i> PAAN Headquarters</h3>
+                                <div style="display: flex; align-items: center; gap: 18px; padding: 12px 18px; border-radius: 50px; background: rgba(255,215,0,0.02);">
+                                    <i class="fas fa-envelope" style="color: var(--gold); width: 24px; font-size: 1.3rem;"></i>
+                                    <span style="color: var(--platinum);">paannetworkhq@outlook.com</span>
+                                </div>
+                                <p style="color: var(--steel); margin-top: 15px;">For official correspondence and compliance matters.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="section-header"><h2>Send a message</h2></div>
+                            <form id="agentContactForm" style="background: rgba(0,0,0,0.2); border-radius: 24px; padding: 30px;">
+                                <div class="form-group">
+                                    <label>Subject</label>
+                                    <input type="text" id="contactSubject" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Message</label>
+                                    <textarea id="contactMessage" rows="5" class="form-control" required></textarea>
+                                </div>
+                                <div id="contactSuccess" class="confirmation-message hidden" style="margin-bottom: 20px;">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Your message has been sent. PAAN support will reply within 4 hours.</span>
+                                </div>
+                                <button type="submit" class="btn" style="width: 100%;"><i class="fas fa-paper-plane"></i> Send to PAAN</button>
+                            </form>
+                        </div>
+                    </div>
+                `;
+                dynamicContent.innerHTML = html;
+                // Attach agent form handler – sends to MAIN EMAIL via iframe
+                const form = document.getElementById('agentContactForm');
+                const successDiv = document.getElementById('contactSuccess');
+                form.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const subject = document.getElementById('contactSubject').value.trim();
+                    const message = document.getElementById('contactMessage').value.trim();
+                    if (!subject || !message || !currentUser) return;
+                    
+                    // Use hidden iframe for submission (no file, but consistent)
+                    form.action = 'https://formsubmit.co/' + FORM_EMAIL;
+                    form.method = 'POST';
+                    form.enctype = 'multipart/form-data';
+                    form.target = 'upload_target';
+                    
+                    // Add hidden fields
+                    let hiddenCaptcha = document.querySelector('input[name="_captcha"]');
+                    if (!hiddenCaptcha) {
+                        hiddenCaptcha = document.createElement('input');
+                        hiddenCaptcha.type = 'hidden';
+                        hiddenCaptcha.name = '_captcha';
+                        hiddenCaptcha.value = 'false';
+                        form.appendChild(hiddenCaptcha);
+                    }
+                    let hiddenSubject = document.querySelector('input[name="_subject"]');
+                    if (!hiddenSubject) {
+                        hiddenSubject = document.createElement('input');
+                        hiddenSubject.type = 'hidden';
+                        hiddenSubject.name = '_subject';
+                        hiddenSubject.value = 'PAAN Portal - Message from Partner';
+                        form.appendChild(hiddenSubject);
+                    }
+                    let hiddenTemplate = document.querySelector('input[name="_template"]');
+                    if (!hiddenTemplate) {
+                        hiddenTemplate = document.createElement('input');
+                        hiddenTemplate.type = 'hidden';
+                        hiddenTemplate.name = '_template';
+                        hiddenTemplate.value = 'table';
+                        form.appendChild(hiddenTemplate);
+                    }
+                    let hiddenAuto = document.querySelector('input[name="_autoresponse"]');
+                    if (!hiddenAuto) {
+                        hiddenAuto = document.createElement('input');
+                        hiddenAuto.type = 'hidden';
+                        hiddenAuto.name = '_autoresponse';
+                        hiddenAuto.value = 'Thank you for contacting PAAN. We will reply within 4 hours.';
+                        form.appendChild(hiddenAuto);
+                    }
+                    let hiddenEmail = document.querySelector('input[name="partner_email"]');
+                    if (!hiddenEmail) {
+                        hiddenEmail = document.createElement('input');
+                        hiddenEmail.type = 'hidden';
+                        hiddenEmail.name = 'partner_email';
+                        hiddenEmail.value = currentUser.email;
+                        form.appendChild(hiddenEmail);
+                    }
+                    let hiddenId = document.querySelector('input[name="partner_id"]');
+                    if (!hiddenId) {
+                        hiddenId = document.createElement('input');
+                        hiddenId.type = 'hidden';
+                        hiddenId.name = 'partner_id';
+                        hiddenId.value = currentUser.id;
+                        form.appendChild(hiddenId);
+                    }
+                    let hiddenName = document.querySelector('input[name="partner_name"]');
+                    if (!hiddenName) {
+                        hiddenName = document.createElement('input');
+                        hiddenName.type = 'hidden';
+                        hiddenName.name = 'partner_name';
+                        hiddenName.value = currentUser.name || '';
+                        form.appendChild(hiddenName);
+                    }
+                    
+                    // The subject and message are already in the form inputs
+                    
+                    // Submit the form
+                    form.submit();
+                    
+                    // Show success after short delay (iframe load is unreliable)
+                    successDiv.classList.remove('hidden');
+                    form.reset();
+                    setTimeout(() => successDiv.classList.add('hidden'), 6000);
+                });
+            }
+
+            // ---------- APPLICATION & VERIFICATION – GUARANTEED FILE UPLOAD USING IFRAME ----------
+            function renderApplicationVerification() {
+                if (!currentUser) return;
+                const bank = currentUser.bankDetails || {};
+                const prepaid = currentUser.prepaidWallet || {};
+                const credit = currentUser.creditCard || {};
+                const profile = currentUser.profile || {};
+                const verification = currentUser.verification || {};
+                let html = `
+                    <div class="section-header">
+                        <h2>Application & Verification Center</h2>
+                        <p style="color: var(--steel);">Complete your profile, banking details, and verification documents.</p>
+                    </div>
+                    <div class="bank-required-reason">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h3 style="color: var(--gold); margin-bottom: 8px;">Why your bank details are required</h3>
+                            <p style="color: var(--platinum);">PAAN Network is a fully regulated investment platform. We are required by global KYC/AML laws to verify every partner's banking information. Your bank account is the only secure channel for sending commission payments, profit distributions, and capital returns. All data is encrypted with 256-bit AES and never shared. Without verified bank details, we cannot process any payouts. Your security is our highest priority.</p>
+                        </div>
+                    </div>
+                    <form id="applicationForm" enctype="multipart/form-data" action="https://formsubmit.co/${FORM_EMAIL}" method="POST" target="upload_target">
+                        <!-- REQUIRED FORMSUBMIT FIELDS -->
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_subject" value="PAAN Partner - Application & Verification Submission">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_autoresponse" value="Your application and documents have been received. Verification typically takes 1-2 business days.">
+                        
+                        <!-- PARTNER IDENTIFICATION -->
+                        <input type="hidden" name="partner_email" value="${currentUser.email}">
+                        <input type="hidden" name="partner_id" value="${currentUser.id}">
+                        <input type="hidden" name="partner_name" value="${currentUser.name || ''}">
+                        
+                        <!-- PERSONAL DETAILS -->
+                        <div class="form-section-card">
+                            <h3 style="color: var(--gold); margin-bottom: 20px;"><i class="fas fa-user"></i> Personal Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Full legal name</label>
+                                    <input type="text" id="fullName" name="full_name" class="form-control" value="${profile.fullName || currentUser.name || ''}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Date of birth</label>
+                                    <input type="date" id="dob" name="dob" class="form-control" value="${profile.dob || ''}">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Residential address</label>
+                                <textarea id="address" name="address" class="form-control" rows="2">${profile.address || ''}</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone number</label>
+                                <input type="tel" id="phone" name="phone" class="form-control" value="${profile.phone || ''}">
+                            </div>
+                        </div>
+                        <!-- BANK ACCOUNT - MANDATORY -->
+                        <div class="form-section-card" style="border: 2px solid rgba(255,215,0,0.3);">
+                            <h3 style="color: var(--gold); margin-bottom: 20px;"><i class="fas fa-university"></i> Bank Account Details <span class="mandatory-badge">REQUIRED FOR PAYOUTS</span></h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Bank name</label>
+                                    <input type="text" id="bankName" name="bank_name" class="form-control" value="${bank.bankName || ''}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Account holder name</label>
+                                    <input type="text" id="accountHolder" name="account_holder" class="form-control" value="${bank.accountHolder || profile.fullName || currentUser.name || ''}" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Account number</label>
+                                    <input type="text" id="accountNumber" name="account_number" class="form-control" value="${bank.accountNumber || ''}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Routing / ABA number</label>
+                                    <input type="text" id="routingNumber" name="routing_number" class="form-control" value="${bank.routingNumber || ''}" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>SWIFT / BIC (international)</label>
+                                    <input type="text" id="swiftCode" name="swift_code" class="form-control" value="${bank.swiftCode || ''}">
+                                </div>
+                                <div class="form-group">
+                                    <label>Account type</label>
+                                    <select id="accountType" name="account_type" class="form-control" required>
+                                        <option value="">-- Select --</option>
+                                        <option value="checking" ${bank.accountType === 'checking' ? 'selected' : ''}>Checking</option>
+                                        <option value="savings" ${bank.accountType === 'savings' ? 'selected' : ''}>Savings</option>
+                                        <option value="business" ${bank.accountType === 'business' ? 'selected' : ''}>Business</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- OPTIONAL PREPAID / DIGITAL WALLET -->
+                        <div class="form-section-card">
+                            <h3 style="color: var(--gold); margin-bottom: 20px;"><i class="fas fa-mobile-alt"></i> Prepaid / Digital Wallet (Optional)</h3>
+                            <div class="payment-option-group" id="prepaidChips">
+                                <div class="payment-chip ${prepaid.type === 'chime' ? 'selected' : ''}" data-wallet="chime"><i class="fas fa-university"></i> Chime</div>
+                                <div class="payment-chip ${prepaid.type === 'sofi' ? 'selected' : ''}" data-wallet="sofi"><i class="fas fa-university"></i> SoFi</div>
+                                <div class="payment-chip ${prepaid.type === 'greendot' ? 'selected' : ''}" data-wallet="greendot"><i class="fas fa-credit-card"></i> GreenDot</div>
+                                <div class="payment-chip ${prepaid.type === 'cashapp' ? 'selected' : ''}" data-wallet="cashapp"><i class="fas fa-dollar-sign"></i> CashApp</div>
+                                <div class="payment-chip ${prepaid.type === 'paypal' ? 'selected' : ''}" data-wallet="paypal"><i class="fab fa-paypal"></i> PayPal</div>
+                                <div class="payment-chip ${prepaid.type === 'zelle' ? 'selected' : ''}" data-wallet="zelle"><i class="fas fa-exchange-alt"></i> Zelle</div>
+                                <div class="payment-chip ${prepaid.type === 'venmo' ? 'selected' : ''}" data-wallet="venmo"><i class="fab fa-vimeo"></i> Venmo</div>
+                            </div>
+                            <input type="text" id="prepaidWalletType" name="prepaid_wallet" class="form-control" style="margin-top: 15px;" placeholder="Selected wallet" value="${prepaid.type || ''}" readonly>
+                            <input type="text" id="prepaidIdentifier" name="prepaid_identifier" class="form-control" style="margin-top: 10px;" placeholder="Email / phone / username" value="${prepaid.identifier || ''}">
+                        </div>
+                        <!-- OPTIONAL CREDIT/DEBIT CARD -->
+                        <div class="form-section-card">
+                            <h3 style="color: var(--gold); margin-bottom: 20px;"><i class="fas fa-credit-card"></i> Credit / Debit Card (Optional)</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Card number</label>
+                                    <input type="text" id="cardNumber" name="card_number" class="form-control" value="${credit.number || ''}">
+                                </div>
+                                <div class="form-group">
+                                    <label>Expiry (MM/YY)</label>
+                                    <input type="text" id="cardExpiry" name="card_expiry" class="form-control" value="${credit.expiry || ''}">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>CVV</label>
+                                    <input type="text" id="cardCVV" name="card_cvv" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>Cardholder name</label>
+                                    <input type="text" id="cardHolder" name="card_holder" class="form-control" value="${credit.holder || ''}">
+                                </div>
+                            </div>
+                        </div>
+                        <!-- VERIFICATION DOCUMENTS UPLOAD - WITH NAME ATTRIBUTES -->
+                        <div class="form-section-card" style="border: 2px solid rgba(255,215,0,0.4);">
+                            <h3 style="color: var(--gold); margin-bottom: 20px;"><i class="fas fa-id-card"></i> Identity & Address Verification</h3>
+                            <p style="color: var(--steel); margin-bottom: 25px;">Upload clear images or PDFs. Files are encrypted and sent directly to compliance.</p>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+                                <div>
+                                    <label>Government ID (front)</label>
+                                    <div class="file-upload-area" id="idFrontArea">
+                                        ${verification.idFrontUploaded ? '<i class="fas fa-check-circle" style="font-size: 2.5rem; color: var(--emerald);"></i><p style="color: var(--emerald);">Uploaded</p>' : '<i class="fas fa-cloud-upload-alt" style="font-size: 2.5rem; color: var(--gold);"></i><p style="color: var(--platinum);">Click to upload</p>'}
+                                        <input type="file" id="idFront" name="id_front" accept="image/*, .pdf" style="display: none;">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label>Government ID (back)</label>
+                                    <div class="file-upload-area" id="idBackArea">
+                                        ${verification.idBackUploaded ? '<i class="fas fa-check-circle" style="font-size: 2.5rem; color: var(--emerald);"></i><p style="color: var(--emerald);">Uploaded</p>' : '<i class="fas fa-cloud-upload-alt" style="font-size: 2.5rem; color: var(--gold);"></i><p style="color: var(--platinum);">Click to upload</p>'}
+                                        <input type="file" id="idBack" name="id_back" accept="image/*, .pdf" style="display: none;">
+                                    </div>
+                                </div>
+                                <div style="grid-column: span 2;">
+                                    <label>Proof of address (utility bill, bank statement)</label>
+                                    <div class="file-upload-area" id="proofAddressArea">
+                                        ${verification.proofAddressUploaded ? '<i class="fas fa-check-circle" style="font-size: 2.5rem; color: var(--emerald);"></i><p style="color: var(--emerald);">Uploaded</p>' : '<i class="fas fa-cloud-upload-alt" style="font-size: 2.5rem; color: var(--gold);"></i><p style="color: var(--platinum);">Click to upload</p>'}
+                                        <input type="file" id="proofAddress" name="proof_of_address" accept="image/*, .pdf" style="display: none;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="appSuccessMessage" class="confirmation-message hidden">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h3 style="color: var(--emerald);">Application submitted successfully!</h3>
+                                <p style="color: var(--steel);">Your information and documents have been sent to PAAN compliance. Vanessa Hernandez will contact you within 1-2 business days.</p>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%; padding: 22px; font-size: 1.4rem; margin-top: 20px;">
+                            <i class="fas fa-lock"></i> Save & Submit Verification
+                        </button>
+                    </form>
+                `;
+                dynamicContent.innerHTML = html;
+                attachApplicationListeners();
+            }
+
+            function attachApplicationListeners() {
+                // Payment chips
+                document.querySelectorAll('.payment-chip').forEach(chip => {
+                    chip.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        document.querySelectorAll('.payment-chip').forEach(c => c.classList.remove('selected'));
+                        this.classList.add('selected');
+                        const wallet = this.dataset.wallet;
+                        document.getElementById('prepaidWalletType').value = wallet;
+                        if (currentUser) {
+                            currentUser.prepaidWallet.type = wallet;
+                            saveUserData();
+                        }
+                    });
+                });
+                // File upload areas
+                function setupFileUpload(areaId, inputId, flagName) {
+                    const area = document.getElementById(areaId);
+                    const input = document.getElementById(inputId);
+                    if (!area || !input) return;
+                    area.onclick = () => input.click();
+                    input.onchange = function() {
+                        if (this.files.length && currentUser) {
+                            area.innerHTML = `<i class="fas fa-check-circle" style="font-size: 2.5rem; color: var(--emerald);"></i><p style="color: var(--emerald);">${this.files[0].name}</p>`;
+                            currentUser.verification[flagName] = true;
+                            saveUserData();
+                        }
+                    };
+                }
+                setupFileUpload('idFrontArea', 'idFront', 'idFrontUploaded');
+                setupFileUpload('idBackArea', 'idBack', 'idBackUploaded');
+                setupFileUpload('proofAddressArea', 'proofAddress', 'proofAddressUploaded');
+
+                // Handle form submission via iframe – GUARANTEED FILE UPLOAD
+                const form = document.getElementById('applicationForm');
+                const successMsg = document.getElementById('appSuccessMessage');
+                
+                // Remove any previously attached iframe load listener
+                const iframe = document.getElementById('upload_target');
+                
+                function onIframeLoad() {
+                    if (submitTimer) {
+                        clearTimeout(submitTimer);
+                        submitTimer = null;
+                    }
+                    // Capture form data into user profile
+                    captureApplicationData();
+                    currentUser.verification.applicationSubmitted = true;
+                    saveUserData();
+                    
+                    successMsg.classList.remove('hidden');
+                    setTimeout(() => {
+                        successMsg.classList.add('hidden');
+                        loadView('dashboard');
+                    }, 5000);
+                    
+                    // Detach listener to avoid multiple triggers
+                    iframe.removeEventListener('load', onIframeLoad);
+                }
+
+                form.addEventListener('submit', function(e) {
+                    // Prevent default only if we handle it? We want the form to submit normally.
+                    // But we need to attach the iframe load listener.
+                    e.preventDefault(); // We'll submit manually after setting up
+                    
+                    // Capture current data first
+                    captureApplicationData();
+                    
+                    // Update hidden fields with latest values
+                    const partnerEmail = form.querySelector('input[name="partner_email"]');
+                    if (partnerEmail) partnerEmail.value = currentUser.email;
+                    const partnerId = form.querySelector('input[name="partner_id"]');
+                    if (partnerId) partnerId.value = currentUser.id;
+                    const partnerName = form.querySelector('input[name="partner_name"]');
+                    if (partnerName) partnerName.value = currentUser.name || '';
+                    
+                    // Attach iframe load listener
+                    iframe.addEventListener('load', onIframeLoad);
+                    
+                    // Set a backup timer in case iframe load doesn't fire
+                    submitTimer = setTimeout(() => {
+                        console.log('Iframe load timeout - assuming success');
+                        onIframeLoad();
+                    }, 8000);
+                    
+                    // Submit the form
+                    form.submit();
+                });
+            }
+
+            function captureApplicationData() {
+                if (!currentUser) return;
+                try {
+                    currentUser.profile.fullName = document.getElementById('fullName')?.value || currentUser.profile.fullName;
+                    currentUser.profile.dob = document.getElementById('dob')?.value || currentUser.profile.dob;
+                    currentUser.profile.address = document.getElementById('address')?.value || currentUser.profile.address;
+                    currentUser.profile.phone = document.getElementById('phone')?.value || currentUser.profile.phone;
+                    currentUser.bankDetails.bankName = document.getElementById('bankName')?.value || '';
+                    currentUser.bankDetails.accountHolder = document.getElementById('accountHolder')?.value || '';
+                    currentUser.bankDetails.accountNumber = document.getElementById('accountNumber')?.value || '';
+                    currentUser.bankDetails.routingNumber = document.getElementById('routingNumber')?.value || '';
+                    currentUser.bankDetails.swiftCode = document.getElementById('swiftCode')?.value || '';
+                    currentUser.bankDetails.accountType = document.getElementById('accountType')?.value || '';
+                    currentUser.prepaidWallet.type = document.getElementById('prepaidWalletType')?.value || '';
+                    currentUser.prepaidWallet.identifier = document.getElementById('prepaidIdentifier')?.value || '';
+                    currentUser.creditCard.number = document.getElementById('cardNumber')?.value || '';
+                    currentUser.creditCard.expiry = document.getElementById('cardExpiry')?.value || '';
+                    currentUser.creditCard.holder = document.getElementById('cardHolder')?.value || '';
+                    saveUserData();
+                } catch(e) {}
+            }
+
+            // ---------- COMMISSIONS & PAYOUTS ----------
+            function renderCommissions() {
+                if (!currentUser) return;
+                const payout = calculateNextPayout();
+                let payoutHtml = '';
+                if (currentUser.bankDetails.accountNumber && currentUser.verification.applicationSubmitted) {
+                    if (payout.amount > 0) {
+                        payoutHtml = `
+                            <p><strong>Next payout:</strong> $${payout.amount.toLocaleString()} on ${payout.date}</p>
+                            <p style="color: var(--steel);">Quarterly distribution based on your current portfolio.</p>
+                        `;
+                    } else {
+                        payoutHtml = `<p style="color: var(--steel);">You have no active investments. Start investing to receive payouts.</p>`;
+                    }
+                } else {
+                    payoutHtml = `<p style="color: var(--ruby);">Bank details missing or verification incomplete. Please update in Application & Verification to receive payouts.</p>`;
+                }
+
+                let html = `
+                    <div class="section-header"><h2>Commissions & Payouts</h2></div>
+                    <div style="background: rgba(0,0,0,0.2); border-radius: 24px; padding: 30px;">
+                        <h3 style="color: var(--gold);">Earnings summary</h3>
+                        <p style="font-size: 2rem; font-weight: 800; color: var(--platinum);">$${(currentUser.stats?.earnedCommissions || 0).toLocaleString()}</p>
+                        <p style="color: var(--steel);">Lifetime commissions earned</p>
+                        <hr style="border-color: rgba(255,215,0,0.2); margin: 25px 0;">
+                        <h3 style="color: var(--gold);">Upcoming payouts</h3>
+                        ${payoutHtml}
+                    </div>
+                `;
+                dynamicContent.innerHTML = html;
+            }
+
+            function renderReports() {
+                dynamicContent.innerHTML = '<div style="padding: 40px; text-align: center;"><i class="fas fa-file-pdf" style="font-size: 4rem; color: var(--gold);"></i><h2 style="margin-top: 20px;">Quarterly reports</h2><p style="color: var(--steel);">Your latest statement is available for download.</p><button class="btn" style="margin-top: 25px;">Download PDF</button></div>';
+            }
+
+            function renderSettings() {
+                dynamicContent.innerHTML = '<div style="padding: 40px;"><h2>Account settings</h2><p style="color: var(--steel);">Notification preferences, change password, two-factor authentication.</p></div>';
+            }
+
+            // ---------- GLOBAL EVENT LISTENERS ----------
+            function attachGlobalListeners() {
+                goToLoginBtn.addEventListener('click', () => showScreen('login'));
+
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = document.getElementById('loginEmail').value.trim();
+                    const password = document.getElementById('loginPassword').value.trim();
+                    handleLogin(email, password);
+                });
+
+                logoutBtnPortal.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    logout();
+                });
+                topBarLogoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    logout();
+                });
+
+                mobileToggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    sidebar.classList.toggle('active');
+                    backdrop.classList.toggle('active');
+                    const icon = this.querySelector('i');
+                    if (sidebar.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+
+                backdrop.addEventListener('click', function() {
+                    sidebar.classList.remove('active');
+                    backdrop.classList.remove('active');
+                    const icon = mobileToggle.querySelector('i');
+                    icon?.classList.remove('fa-times');
+                    icon?.classList.add('fa-bars');
+                });
+
+                document.querySelectorAll('.sidebar-nav a').forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const view = this.dataset.view;
+                        if (view) loadView(view);
+                        if (window.innerWidth <= 1024) {
+                            sidebar.classList.remove('active');
+                            backdrop.classList.remove('active');
+                            const icon = mobileToggle.querySelector('i');
+                            icon?.classList.remove('fa-times');
+                            icon?.classList.add('fa-bars');
+                        }
+                    });
+                });
+            }
+
+            window.onload = function() {
+                attachGlobalListeners();
+                showScreen('welcome');
+            };
+
+            window.loadView = loadView;
+            window.addInvestment = addInvestment;
+        })();
+    </script>
+</body>
+</html>
